@@ -1,38 +1,88 @@
-Role Name
-=========
+# Ansible Role: Monitoring
 
-A brief description of the role goes here.
+This role deploys and configures monitoring services for Linux servers.
 
-Requirements
-------------
+---
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+## 📌 Overview
 
-Role Variables
---------------
+The **monitoring** role is responsible for installing and configuring monitoring components used to observe system health, availability, and performance.
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+Monitoring is essential in production environments and helps detect issues early.
 
-Dependencies
-------------
+---
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+## 🚀 Features
 
-Example Playbook
-----------------
+* Monitoring agent deployment
+* Metrics exposure
+* Infrastructure observability
+* Automated configuration
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+---
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+## 🧰 Requirements
 
-License
--------
+* Ansible >= 2.9
+* Linux system
 
-BSD
+---
 
-Author Information
-------------------
+## 📂 Role Structure
 
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+```
+monitoring/
+├── tasks
+├── handlers
+├── templates
+├── defaults
+├── vars
+└── meta
+```
+
+---
+
+## ⚙️ Role Variables
+
+Example variables:
+
+```yaml
+monitoring_enabled: true
+monitoring_port: 9100
+```
+
+---
+
+## ▶️ Example Playbook
+
+```yaml
+- hosts: monitoring_nodes
+  become: true
+  roles:
+    - gustavoohrodrigues.monitoring
+```
+
+---
+
+## 📦 Installation
+
+```bash
+ansible-galaxy install gustavoohrodrigues.monitoring
+```
+
+---
+
+## Author
+
+**Gustavo Henrique Rodrigues**
+
+SysAdmin
+
+LinkedIn
+https://www.linkedin.com/in/gustavo-henrique-rodrigues-3070a5260
+
+---
+
+## 📜 License
+
+MIT
